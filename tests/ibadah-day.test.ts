@@ -44,9 +44,20 @@ describe('Logik Sempadan Hari Ibadah (Tengah Malam, Subuh, Maghrib)', () => {
     const bounds = getPrayerBoundariesForDate(new Date(2026, 11, 19), settings);
     expect(bounds.isManualSubuh).toBe(false);
     expect(bounds.isManualMaghrib).toBe(false);
-    // Di Kota Kinabalu Disember, Subuh sekitar 04:45 - 05:30 dan Maghrib sekitar 17:45 - 18:45
-    const subuhMinutes = bounds.subuh.getHours() * 60 + bounds.subuh.getMinutes();
-    const maghribMinutes = bounds.maghrib.getHours() * 60 + bounds.maghrib.getMinutes();
+    // Nilaikan dalam zon masa Asia/Kuala_Lumpur supaya ujian bebas daripada zon masa pelayan CI (UTC)
+    const toMytMinutes = (d: Date): number => {
+      const parts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Kuala_Lumpur',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      }).formatToParts(d);
+      const h = Number(parts.find((p) => p.type === 'hour')?.value ?? '0');
+      const m = Number(parts.find((p) => p.type === 'minute')?.value ?? '0');
+      return h * 60 + m;
+    };
+    const subuhMinutes = toMytMinutes(bounds.subuh);
+    const maghribMinutes = toMytMinutes(bounds.maghrib);
     expect(subuhMinutes).toBeGreaterThanOrEqual(4 * 60 + 30);
     expect(subuhMinutes).toBeLessThanOrEqual(6 * 60);
     expect(maghribMinutes).toBeGreaterThanOrEqual(17 * 60 + 30);
