@@ -1,0 +1,40 @@
+{
+  "generatedAtUtc": "2026-12-19T13:35:11.549Z",
+  "tanzilHeader": [
+    "# PLEASE DO NOT REMOVE OR CHANGE THIS COPYRIGHT BLOCK",
+    "#====================================================================",
+    "#",
+    "#  Tanzil Quran Text (Uthmani, Version 1.1)",
+    "#  Copyright (C) 2007-2026 Tanzil Project",
+    "#  License: Creative Commons Attribution 3.0",
+    "#",
+    "#  This copy of the Quran text is carefully produced, highly",
+    "#  verified and continuously monitored by a group of specialists",
+    "#  at Tanzil Project."
+  ],
+  "font": {
+    "family": "Amiri Quran",
+    "license": "SIL Open Font License 1.1",
+    "sourceUrl": "https://fonts.gstatic.com/s/amiriquran/v19/_Xmo-Hk0rD6DbUL4_vH8Zp5v5i2-sf-3O38.woff2",
+    "bytes": 45688
+  },
+  "auditSummary": {
+    "al-mulk": {
+      "verseCount": 30,
+      "rasmOrOrthographyDiffs": 0,
+      "diacriticOrWaqfDiffs": 20,
+      "rasmDiffAyahs": []
+    },
+    "al-waqiah": {
+      "verseCount": 96,
+      "rasmOrOrthographyDiffs": 0,
+      "diacriticOrWaqfDiffs": 36,
+      "rasmDiffAyahs": []
+    }
+  },
+  "files": {
+    "public/fonts/AmiriQuran-Regular.woff2": "9b208435b7ed5f5000b3b17396604194cb8af08bf955662142f42b00db0d5639",
+    "src/data/surah-al-mulk.json": "937921cb5bb022b4d36d2a66d19828cf1cad707371aeeb082ae99b4f1ebbdd3e",
+    "src/data/surah-al-waqiah.json": "8fd6bb4293f2573702bd958af108e6da20e1cf73614044d636e8c0595bb1c2a7"
+  }
+}

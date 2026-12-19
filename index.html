@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ms" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Ibadah Harian</title>
+    <meta
+      name="description"
+      content="Senarai semak ibadah harian, zikir tasbih, tahmid, tahlil, takbir 33x, Surah Al-Mulk, Surah Al-Waqiah dan bacaan Al-Quran luar talian untuk iPhone."
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Ibadah Harian" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#061b14" id="meta-theme-color" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+    <style>
+      @font-face {
+        font-family: 'Amiri Quran';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url('./fonts/AmiriQuran-Regular.woff2') format('woff2');
+      }
+    </style>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('ibadah-harian-theme');
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+          var meta = document.getElementById('meta-theme-color');
+          if (meta) {
+            meta.setAttribute('content', theme === 'light' ? '#faf4e6' : '#061b14');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="backdrop-layer" aria-hidden="true"></div>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
